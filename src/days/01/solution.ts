@@ -1,4 +1,4 @@
-export function part1(input: string) {
+function getResultMap(input: string) {
   const inputArray = input.split(/\r?\n/);
 
   const resultMap = new Map();
@@ -12,6 +12,11 @@ export function part1(input: string) {
       resultMap.set(inputArray[i], actualValue);
     }
   }
+  return resultMap;
+}
+
+export function part1(input: string) {
+  const resultMap = getResultMap(input);
 
   const sortedEntries: [string, number][] = [...resultMap.entries()].sort(
     (a, b) => b[1] - a[1],
@@ -25,19 +30,7 @@ export function part1(input: string) {
 }
 
 export function part2(input: string) {
-  const inputArray = input.split(/\r?\n/);
-
-  const resultMap = new Map();
-
-  for (let i = 0; i < inputArray.length; i++) {
-    let actualValue = resultMap.get(inputArray[i]);
-    if (actualValue === undefined) {
-      resultMap.set(inputArray[i], 1);
-    } else {
-      actualValue++;
-      resultMap.set(inputArray[i], actualValue);
-    }
-  }
+  const resultMap = getResultMap(input);
 
   const sortedEntries: [string, number][] = [...resultMap.entries()].sort(
     (a, b) => a[1] - b[1],
